@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Series con Web Workers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      margin-top: 40px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 600px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input[type="number"], 
+    input[type="text"], 
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      resize: none;
+    }
+
+    textarea {
+      height: 100px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    h3 {
+      margin-top: 20px;
+      color: #444;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 6px;
+    }
+
+    pre {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Generar Series en Paralelo</h2>
+    <label for="limite">Hasta qué número quieres la serie:</label>
+    <input type="number" id="limite" value="20">
+
+    <textarea id="parrafo" placeholder="Escribe un párrafo aquí..."></textarea>
+    <input type="text" id="palabra" placeholder="Palabra">
+
+    <button onclick="buscarPalabra()" id="generar">Generar</button>
+
+    <h3>Resultados:</h3>
+    <pre id="salida"></pre>
+    <p id="resultado"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
